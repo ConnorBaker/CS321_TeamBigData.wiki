@@ -1,0 +1,1 @@
+Documentation relating to Elasticsearch goes here.
