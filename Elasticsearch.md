@@ -8,4 +8,4 @@ Resources:
 
 * [Elasticsearch Homepage](https://www.elastic.co/products/elasticsearch)
 * [Elasticsearch Reference](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)
-* [Elasticsearch Tutorial for Beginners](https://www.youtube.com/watch?v=C3tlMqaNSaI)
+* [Elasticsearch Tutorial for Beginners (Video)](https://www.youtube.com/watch?v=C3tlMqaNSaI)
