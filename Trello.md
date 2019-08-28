@@ -14,57 +14,83 @@ Truthfully, what we have is a hybrid blend of a Kanban and Scrum boards.
 
 ### Planned
 
-Items in Planned are to be completed during the current sprint.
+Notes in Planned are to be completed during the current sprint.
 
 ### Blocked
 
-Items in Blocked are unable to progress along the swim lane until some number of other items are completed.
+Notes in Blocked are unable to progress along the swim lane until some number of other notes are completed.
 
 ### In Progress
 
-Items in In Progress are currently being worked on.
+Notes in In Progress are currently being worked on.
 
 ### Staging
 
-Items in Staging are feature complete but being further tested against acceptance criteria (like regression testing, passing additional test cases, etc.).
+Notes in Staging are feature complete but being further tested against acceptance criteria (like regression testing, passing additional test cases, etc.).
 
 ### Done
 
-Items in Done are complete and have met their acceptance criteria.
+Notes in Done are complete and have met their acceptance criteria.
 
 ### Backlog
 
-Items in the Backlog are to be completed during a different sprint.
+Notes in the Backlog are to be completed during a different sprint.
+
+## Content
+
+The format for every note in the Trello board should be as follows.
+
+### Title
+
+The note should have a meaningful title.
+
+### Labels
+
+The note should have correct labels applied.
+
+### Description
+
+The note should have a detailed description of the task.
+
+The note should have a list of users to which it is assigned.
+
+### Blockers
+
+The note should have a list of notes which are blocking it.
+
+### Acceptance Criteria
+
+The note should have a list of tasks to be met to be considered completed.
 
 ## Labels
 
 ![Some sample labels.](https://github.com/ConnorBaker/CS321_TeamBigData/blob/master/images/TrelloBoardLabels.png)
 
-We use a variety of labels to better categorize items that must be completed.
+We use a variety of labels to better categorize notes that must be completed.
 
 ### User Story
 
-This label is applied to items which provide value directly to the customer. Typically (but not always) these will be things that face the customer, like Kibana visualizations.
+This label is applied to notes which provide value directly to the customer. Typically (but not always) these will be things that face the customer, like Kibana visualizations.
 
 See [Story](https://www.scaledagileframework.com/story/) for more information.
 
 ### Task
 
-This label is applied to items which provide value to the developer team. This label is typically reserved for updates or refactoring.
+This label is applied to notes which provide value to the developer team. This label is typically reserved for updates or refactoring.
 
 Tasks can be related to [Nonfunctional Requirements](https://www.scaledagileframework.com/nonfunctional-requirements/) in that they change the system requirements.
 
 ### Blocked
 
-This label is applied to items which cannot progress farther along the swim lane because another item is not completed.
+This label is applied to notes which cannot progress farther along the swim lane because another note is not completed.
 
 ### Blocker
 
-This label is applied to items which are preventing the progression of other items.
+This label is applied to notes which are preventing the progression of other notes.
 
 ### Feature
 
-This label is applied to items which have a complex task associated with them which can be further broken down.
+This label is applied to notes which have a complex task associated with them which can be further broken down.
 
 Features are typically generated through interfacing with the customer. Once the teams have the features in the backlog they are broken down into user stories and tasks.
 
@@ -72,23 +98,23 @@ See [Features and Capabilities](https://www.scaledagileframework.com/features-an
 
 ### Enabler
 
-This label is applied to items which provide value by providing for future expansion or improvement of a system. For example, an enabler may be a research spike.
+This label is applied to notes which provide value by providing for future expansion or improvement of a system. For example, an enabler may be a research spike.
 
 See [Enablers](https://www.scaledagileframework.com/enablers/) for more information.
 
 ### Elasticsearch
 
-This label is applied to items related to Elasticsearch.
+This label is applied to notes related to Elasticsearch.
 
 ### NiFi
 
-This label is applied to items related to NiFi.
+This label is applied to notes related to NiFi.
 
 ### Kibana
 
-This label is applied to items related to NiFi.
+This label is applied to notes related to NiFi.
 
-# Additional resources
+# Additional Resources
 
 You can learn more about Kanban and Scrum boards via the following:
 
