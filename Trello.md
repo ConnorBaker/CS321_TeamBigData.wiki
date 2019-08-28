@@ -76,6 +76,10 @@ This label is applied to items which provide value by providing for future expan
 
 See [Enablers](https://www.scaledagileframework.com/enablers/) for more information.
 
+### Elasticsearch
+
+This label is applied to items related to Elasticsearch.
+
 ### NiFi
 
 This label is applied to items related to NiFi.
