@@ -2,7 +2,7 @@
 
 To enable high-velocity development, TBD embraces several techniques from Extreme Programming (XP) and the Scaled Agile Framework (SAFe).
 
-While the teachings and practices of SAFe are highly regarded by enterprise, even the smallest configuration, Essential SAFe, requires a team about three times the size of TBD's. As such, rigorously following SAFe is impractical. However, by taking several techniques from XP and most of the customer-facing ceremonies from SAFe, TBD is able to reap the benefits of both. TBD's development team uses the ScrumXP framework as outlined by SAFe -- [more on that here](https://www.scaledagileframework.com/scrumxp/).
+While the teachings and practices of SAFe are highly regarded by enterprise, even the smallest configuration, Essential SAFe, requires a team about three times the size of TBD's. As such, rigorously following SAFe is impractical. However, by taking several techniques from XP and most of the customer-facing ceremonies from SAFe, TBD is able to reap the benefits of both. TBD's development team uses the [ScrumXP framework as outlined by SAFe](https://www.scaledagileframework.com/scrumxp/).
 
 ## Delivery Cadence
 
