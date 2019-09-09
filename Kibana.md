@@ -74,9 +74,15 @@ After running this script, we are able to navigate to `http://localhost:5601`. W
 
 To shut down the server, all we need to do is to terminate the script. We can do this issuing a simple `CTRL+C`.
 
-## Setting up Security
+## Securing Kibana
 
-With Elasticsearch and Kibana both installed, setting up security is easy. The procedure documented here is identical to the one provided by Elastic.co at <https://www.elastic.co/blog/getting-started-with-elasticsearch-security>.
+With both Elasticsearch and Kibana installed, setting up security is easy. The procedure follow is documented exactly by Elastic.co at <https://www.elastic.co/blog/getting-started-with-elasticsearch-security>.
+
+After having created accounts for every member of the team through Kibana's interface with the `elastic` user, let's sign out and try to navigate back to Kibana:
+
+![Kibana's Login Portal](https://github.com/ConnorBaker/CS321_TeamBigData/raw/master/images/KibanaLoginPage.png)
+
+Kibana is now guarded against manipulation by other users of the server.
 
 # Additional Documentation
 
