@@ -107,9 +107,9 @@ To shut down the server, all we need to do is to terminate the script. We can do
 
 ## Securing Elasticsearch
 
-With Elasticsearch and Kibana both installed, setting up security is easy. The procedure follow is documented exactly by Elastic.co at <https://www.elastic.co/blog/getting-started-with-elasticsearch-security>.
+With both Elasticsearch and Kibana installed, setting up security is easy. The procedure follow is documented exactly by Elastic.co at <https://www.elastic.co/blog/getting-started-with-elasticsearch-security>.
 
-After having created accounts for every member of the team, let us revisit the `GET` request we used previously:
+After having created accounts for every member of the team through Kibana's interface, let us revisit the `GET` request we used previously:
 
 ```bash
 $ curl -X GET "localhost:9200/?pretty"
