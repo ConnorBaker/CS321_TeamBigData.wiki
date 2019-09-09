@@ -105,6 +105,63 @@ To shut down the server, all we need to do is to terminate the script. We can do
 [2019-09-08T18:51:14,093][INFO ][o.e.n.Node               ] [node1.codefi.re] closed
 ```
 
+## Securing Elasticsearch
+
+With Elasticsearch and Kibana both installed, setting up security is easy. The procedure follow is documented exactly by Elastic.co at <https://www.elastic.co/blog/getting-started-with-elasticsearch-security>.
+
+After having created accounts for every member of the team, let us revisit the `GET` request we used previously:
+
+```bash
+$ curl -X GET "localhost:9200/?pretty"
+{
+  "error" : {
+    "root_cause" : [
+      {
+        "type" : "security_exception",
+        "reason" : "missing authentication credentials for REST request [/?pretty]",
+        "header" : {
+          "WWW-Authenticate" : "Basic realm=\"security\" charset=\"UTF-8\""
+        }
+      }
+    ],
+    "type" : "security_exception",
+    "reason" : "missing authentication credentials for REST request [/?pretty]",
+    "header" : {
+      "WWW-Authenticate" : "Basic realm=\"security\" charset=\"UTF-8\""
+    }
+  },
+  "status" : 401
+}
+```
+
+Running it now results in an authentication error, which is a good sign. We wouldn't want anyone tampering with our datastore!
+
+To have the `GET` request succeed, we must provide user credentials. As an example, we use Connor Baker's credentials.
+
+```bash
+$ curl -X GET "localhost:9200/?pretty" -u connor.baker
+Enter host password for user 'connor.baker':
+{
+  "name" : "node1.codefi.re",
+  "cluster_name" : "elasticsearch",
+  "cluster_uuid" : "ZCsJ_P1_ShG8JrUo4T2XBA",
+  "version" : {
+    "number" : "7.3.1",
+    "build_flavor" : "default",
+    "build_type" : "tar",
+    "build_hash" : "4749ba6",
+    "build_date" : "2019-08-19T20:19:25.651794Z",
+    "build_snapshot" : false,
+    "lucene_version" : "8.1.0",
+    "minimum_wire_compatibility_version" : "6.8.0",
+    "minimum_index_compatibility_version" : "6.0.0-beta1"
+  },
+  "tagline" : "You Know, for Search"
+}
+```
+
+Success!
+
 # Additional Documentation
 
 Documentation relating to Elasticsearch goes here.
