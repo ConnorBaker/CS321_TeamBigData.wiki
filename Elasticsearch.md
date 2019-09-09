@@ -160,7 +160,7 @@ Enter host password for user 'connor.baker':
 }
 ```
 
-Success!
+Elasticsearch is now guarded against manipulation by other users of the server.
 
 # Additional Documentation
 
