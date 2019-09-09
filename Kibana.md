@@ -36,9 +36,9 @@ bin           config  LICENSE.txt  node_modules  optimize      plugins     src  
 built_assets  data    node         NOTICE.txt    package.json  README.txt  webpackShims
 ```
 
-That means that Elasticsearch is now installed at `/home/teambigdata/storage/kibana-7.3.1-linux-x86_64`.
+That means that Kibana is now installed at `/home/teambigdata/storage/kibana-7.3.1-linux-x86_64`.
 
-## Running Elasticsearch
+## Running Kibana
 
 We can run kibana by executing a script in `bin`:
 
@@ -73,6 +73,10 @@ After running this script, we are able to navigate to `http://localhost:5601`. W
 ![Kibana's Welcome Page.](https://github.com/ConnorBaker/CS321_TeamBigData/raw/master/images/KibanaWelcomePage.png)
 
 To shut down the server, all we need to do is to terminate the script. We can do this issuing a simple `CTRL+C`.
+
+## Setting up Security
+
+With Elasticsearch and Kibana both installed, setting up security is easy. The procedure documented here is identical to the one provided by Elastic.co at <https://www.elastic.co/blog/getting-started-with-elasticsearch-security>.
 
 # Additional Documentation
 
