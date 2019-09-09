@@ -70,7 +70,7 @@ ssh -L 5601:localhost:5601 teambigdata@node1-c6100.codefi.re
 
 After running this script, we are able to navigate to `http://localhost:5601`. We should be greeted by a welcome page as this is our first run.
 
-[Kibana's Welcome Page.](https://github.com/ConnorBaker/CS321_TeamBigData/raw/master/images/KibanaWelcomePage.png)
+![Kibana's Welcome Page.](https://github.com/ConnorBaker/CS321_TeamBigData/raw/master/images/KibanaWelcomePage.png)
 
 To shut down the server, all we need to do is to terminate the script. We can do this issuing a simple `CTRL+C`.
 
