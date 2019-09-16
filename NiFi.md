@@ -9,20 +9,10 @@ $ pwd
 /home/teambigdata/storage
 ```
 
-Next, get a copy of NiFi (I used `wget`):
+Next, get a copy of NiFi:
 
 ```bash
-$ wget https://www-us.apache.org/dist/nifi/1.9.2/nifi-1.9.2-bin.tar.gz
---2019-09-16 05:04:55--  https://www-us.apache.org/dist/nifi/1.9.2/nifi-1.9.2-bin.tar.gz
-Resolving www-us.apache.org (www-us.apache.org)... 40.79.78.1
-Connecting to www-us.apache.org (www-us.apache.org)|40.79.78.1|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 1394090581 (1.3G) [application/x-gzip]
-Saving to: ‘nifi-1.9.2-bin.tar.gz’
-
-nifi-1.9.2-bin.tar.gz                                       100%[===================================================================================>]   1.30G  25.4MB/s    in 54s     
-
-2019-09-16 05:05:56 (24.4 MB/s) - ‘nifi-1.9.2-bin.tar.gz’ saved [1394090581/1394090581]
+wget https://www-us.apache.org/dist/nifi/1.9.2/nifi-1.9.2-bin.tar.gz
 ```
 
 After the download has completed, extract the `tar` file with
