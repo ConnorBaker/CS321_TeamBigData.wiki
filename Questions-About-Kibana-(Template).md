@@ -1,4 +1,4 @@
-Members of the team with "Research" as a component of their title should create a new page in the Wiki with title "FAQ about Kibana (NAME)".
+Members of the team with "Researcher" as a component of their title should create a new page in the Wiki with title "FAQ about Kibana (NAME)".
 
 Several questions which must be answered include:
 
