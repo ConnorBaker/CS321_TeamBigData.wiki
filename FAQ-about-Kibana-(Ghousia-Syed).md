@@ -1,13 +1,18 @@
 ## FAQ Component
 1. What is Kibana?
-* _Kibana is a data visualization plugin for Elasticsearch._
+    
+   _Kibana is a data visualization plugin for Elasticsearch._
 2. How does Kibana relate to Elasticsearch?
-* _Kibana helps visualize the data from Elasticsearch_
+   
+   _Kibana helps visualize the data from Elasticsearch_
 3. What kind of things can Kibana do?
-* _Kibana has line graphs, pie charts, histograms, maps that can be used to visualize the data. It also has canvas - to create custom infographics and machine learning data visualizer tool_
+   
+    _Kibana has line graphs, pie charts, histograms, maps that can be used to visualize the data. It also has canvas - to create custom infographics and machine learning data visualizer tool_
 4. What are some use-cases for Kibana?
-* _To show data in much more understanding way_
-* _Example: The given fight data can be visualized to look at the fight delays/ time it takes to reach a particular destination etc._
+
+   _To show data in much more understanding way_
+  
+   _Example: The given fight data can be visualized to look at the fight delays/ time it takes to reach a particular destination etc._
 5. What are the different icons in Kibana's side-bar? What does each of them do?
 * _Recently viewed: Shows recently viewed things_
 * _Discover:  to explore data with Kibana’s data discovery functions_
@@ -25,10 +30,14 @@
 ![](https://user-images.githubusercontent.com/29692792/65567274-9baa7600-df23-11e9-9e4a-db246e948215.PNG)
 
 + The name of the visualization
- *  _Line Graph_
+ 
+    _Line Graph_
 + What the visualization conveys to the observer
-* _minimum average ticket price based on distance in miles to Tokyo_
+ 
+   _minimum average ticket price based on distance in miles to Tokyo_
 + The aggregation(s) you chose to use
-* _y-axis: minimum, x-axis - histogram_
+
+   _y-axis: minimum, x-axis - histogram_
 + What you found intuitive or difficult in the process of constructing the visualization
-* _Figuring out how to put values in the x-axis_
+ 
+    _Figuring out how to put values in the x-axis_
