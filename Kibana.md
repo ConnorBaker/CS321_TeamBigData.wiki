@@ -84,6 +84,26 @@ After having created accounts for every member of the team through Kibana's inte
 
 Kibana is now guarded against manipulation by other users of the server.
 
+# Upgrade to 7.4
+
+Get the updated package
+
+```bash
+wget https://artifacts.elastic.co/downloads/kibana/kibana-7.4.0-linux-x86_64.tar.gz
+```
+
+Proceed by decompressing the file:
+
+```bash
+tar xf kibana-7.4.0-linux-x86_64.tar.gz
+```
+
+Next, we copy the data from the `data` folder to the new installation.
+
+```bash
+cp -r kibana-7.3.1-linux-x86_64/data kibana-7.4.0-linux-x86_64/
+```
+
 # Additional Documentation
 
 Documentation relating to Kibana goes here.
