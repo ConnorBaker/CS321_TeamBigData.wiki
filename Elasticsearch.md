@@ -162,6 +162,57 @@ Enter host password for user 'connor.baker':
 
 Elasticsearch is now guarded against manipulation by other users of the server.
 
+# Upgrading to 7.4
+
+Get the updated package
+
+```bash
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.4.0-linux-x86_64.tar.gz
+```
+
+Proceed by decompressing the file:
+
+```bash
+tar xf elasticsearch-7.4.0-linux-x86_64.tar.gz
+```
+
+Since we have security set up, we'll copy over the certificates and keystore we create previously.
+
+```bash
+$ cp elasticsearch-7.3.1/config/elastic-certificates.p12 elasticsearch-7.4.0/config/
+$ cp elasticsearch-7.3.1/config/elasticsearch.keystore elasticsearch-7.4.0/config/
+```
+
+We'll also need to edit the new `elasticsearch.yml` in `config` so that it picks these up by appending the following to the end of the file:
+
+```text
+xpack.security.enabled: true
+xpack.security.transport.ssl.enabled: true
+xpack.security.transport.ssl.verification_mode: certificate
+xpack.security.transport.ssl.keystore.path: elastic-certificates.p12
+xpack.security.transport.ssl.truststore.path: elastic-certificates.p12
+```
+
+We finish by copying over the script to start Elasticsearch
+
+```bash
+cp elasticsearch-7.3.1/runElasticsearch.sh elasticsearch-7.4.0/
+```
+
+and editing it so that it points to the new installation
+
+```bash
+#! /bin/bash
+
+# Set the relevant environment variables
+export PATH=/home/teambigdata/storage/elasticsearch-7.4.0/jdk/bin:$PATH
+export JAVA_HOME=/home/teambigdata/storage/elasticsearch-7.4.0/jdk
+export JDK_HOME=$JAVA_HOME
+
+# Launch Elasticsearch
+./bin/elasticsearch
+```
+
 # Additional Documentation
 
 Documentation relating to Elasticsearch goes here.
