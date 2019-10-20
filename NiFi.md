@@ -100,6 +100,44 @@ After running this script, we are able to navigate to `http://localhost:8080/nif
 
 To shut down NiFi all we need to do is terminate the script. We can do this issuing a simple `CTRL+C`.
 
+# Flow
+
+When the Filter Endpoint in the `GetTwitter` processor is selected, tweets created by or in reference to the filtered users are selected. Unfortunately, this is not acceptable for our purposes. Instead, we have opted to use Twitter's `twurl` (`curl`, but for Twitter) application to download a number of tweets from each of the people that we have chosen to follow. New data will be fetched and added to this baseline data by running `twurl` against our Twitter account's "home timeline", which is automatically populated with new tweets from people we follow.
+
+## Getting Baseline Data
+
+To automate the process of fetching a user's tweets, we created the script `get_tweets_by_user_id.sh`:
+
+```bash
+#! /bin/bash
+
+if [ "$#" -ne 2 ]; then
+    echo "Illegal number of parameters."
+    echo "Sample usage:"
+    echo "$0 <user_id> <count>"
+    echo "Returns the last <count> tweets of <user_id> and writes them as a JSON object to twitter/<user_id>/tweets.json"
+    exit
+fi
+
+mkdir twitter
+
+mkdir twitter/$1
+
+/home/teambigdata/.linuxbrew/bin/twurl "/1.1/statuses/user_timeline.json?user_id=$1&count=$2&tweet_mode=extended" > twitter/$1/tweets.json
+```
+
+To run this script against all of the people that we follow, we created a driver, `driver.sh`:
+
+```bash
+#! /bin/bash
+
+for i in 58579942 2750127259 18916432 19739126 216881337 10615232 432895323 237750442 1249982359 339822881 518644221 22055226 1058807868 51228911 963480595 818948638890217473 22203756 818910970567344128 18166778 970207298 15764644 783792992 17494010 813286 226222147 26637348 23022687 939091 33537967 435331179 138203134 1339835893 2228878592 342863309 15808765 29442313 216776631 30354991 357606935 25073877 822215679726100480;
+do ./get_tweets_by_user_id.sh $i 3000;
+done
+```
+
+Together, these allow us to create a baseline data set.
+
 # Additional Documentation
 
 Documentation relating to NiFi goes here.
