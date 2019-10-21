@@ -106,34 +106,64 @@ When the Filter Endpoint in the `GetTwitter` processor is selected, tweets creat
 
 ## Getting Baseline Data
 
-To automate the process of fetching a user's tweets, we created the script `get_tweets_by_user_id.sh`:
+To automate the process of fetching a user's tweets, we created the script `driver.sh`:
 
 ```bash
 #! /bin/bash
-
-if [ "$#" -ne 2 ]; then
-    echo "Illegal number of parameters."
-    echo "Sample usage:"
-    echo "$0 <user_id> <count>"
-    echo "Returns the last <count> tweets of <user_id> and writes them as a JSON object to twitter/<user_id>/tweets.json"
-    exit
-fi
 
 mkdir twitter
+cd twitter
 
-mkdir twitter/$1
-
-/home/teambigdata/.linuxbrew/bin/twurl "/1.1/statuses/user_timeline.json?user_id=$1&count=$2&tweet_mode=extended" > twitter/$1/tweets.json
+for i in 58579942 2750127259 18916432 19739126 216881337 10615232 432895323 237750442 1249982359 339822881 518644221 22055226 1058807868 51228911 963480595 818948638890217473 22203756 818910970567344128 18166778 970207298 15764644 783792992 17494010 813286 226222147 26637348 23022687 939091 33537967 435331179 138203134 1339835893 2228878592 342863309 15808765 29442313 216776631 30354991 357606935 25073877 822215679726100480; do
+    sleep 16m
+    mkdir $i
+    cd $i
+    cp ../../get_tweets.py .
+    cp ../../wrapper_format_as_array.sh .
+    python3 get_tweets.py $i > pre.json
+    bash wrapper_format_as_array.sh
+    echo "Finished $i"
+    rm pre.json
+    rm get_tweets.py
+    rm wrapper_format_as_array.sh
+    cd ..
+done
 ```
 
-To run this script against all of the people that we follow, we created a driver, `driver.sh`:
+This script invokes a python script (`get_tweets.py`) to fetch the 3000 most recent tweets from everyone we follow. The `get_tweets.py` script is as follows:
+
+```python
+import json
+import sys
+import tweepy
+
+# Consumer keys and access tokens, used for OAuth
+consumer_key = ''
+consumer_secret = ''
+access_token = ''
+access_token_secret = ''
+
+# OAuth process, using the keys and tokens
+auth = tweepy.OAuthHandler(consumer_key, consumer_secret)
+auth.set_access_token(access_token, access_token_secret)
+
+# Creation of the actual interface, using authentication
+api = tweepy.API(auth)
+
+for status in tweepy.Cursor(api.user_timeline, user_id=sys.argv[1], tweet_mode="extended").items():
+        print(json.dumps(status._json))
+```
+
+After we have the tweets in a file, we perform a small amount of post-processing to transform them into a JSON array for our NiFi pipeline. The script `wrapper_format_as_array.sh` does as follows:
 
 ```bash
 #! /bin/bash
 
-for i in 58579942 2750127259 18916432 19739126 216881337 10615232 432895323 237750442 1249982359 339822881 518644221 22055226 1058807868 51228911 963480595 818948638890217473 22203756 818910970567344128 18166778 970207298 15764644 783792992 17494010 813286 226222147 26637348 23022687 939091 33537967 435331179 138203134 1339835893 2228878592 342863309 15808765 29442313 216776631 30354991 357606935 25073877 822215679726100480;
-do ./get_tweets_by_user_id.sh $i 3000;
-done
+head -n -1 pre.json | awk 'BEGIN{print "["}{print $0 ","}' > twitter.json
+
+tail -n 1 pre.json >> twitter.json
+
+echo "]" >> twitter.json
 ```
 
 Together, these allow us to create a baseline data set.
